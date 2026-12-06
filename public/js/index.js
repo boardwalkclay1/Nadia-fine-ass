@@ -11,16 +11,22 @@ function initializePage(){
 
     setupSmoothScroll();
 
-    rotateFeatureHighlights();
+    rotateHeroMessages();
 
-    setupLoveConnectionBanner();
+    setupLoveBanner();
+
+    setupParallax();
+
+    revealOnScroll();
 
 }
 
 function buildFloatingHearts(){
 
     const container =
-    document.createElement("div");
+    document.createElement(
+        "div"
+    );
 
     container.className =
     "floating-hearts";
@@ -29,33 +35,70 @@ function buildFloatingHearts(){
         container
     );
 
-    for(let i = 0; i < 12; i++){
+    const symbols = [
+
+        "♥",
+        "❤",
+        "♡",
+        "💕",
+        "💜"
+
+    ];
+
+    for(let i = 0; i < 25; i++){
 
         const heart =
         document.createElement(
             "span"
         );
 
-        heart.innerHTML = "♥";
+        heart.innerHTML =
+
+        symbols[
+            Math.floor(
+                Math.random() *
+                symbols.length
+            )
+        ];
 
         heart.style.left =
+
         Math.random() * 100 + "%";
 
-        heart.style.animationDelay =
-        Math.random() * 15 + "s";
+        heart.style.fontSize =
+
+        14 +
+        Math.random() * 30 +
+        "px";
 
         heart.style.animationDuration =
-        12 + Math.random() * 10 + "s";
+
+        12 +
+        Math.random() * 15 +
+        "s";
+
+        heart.style.animationDelay =
+
+        Math.random() * 10 +
+        "s";
+
+        heart.style.opacity =
+
+        .05 +
+        Math.random() * .25;
 
         container.appendChild(
             heart
         );
+
     }
+
 }
 
 function animateCards(){
 
     const cards =
+
     document.querySelectorAll(
         ".card"
     );
@@ -63,108 +106,146 @@ function animateCards(){
     cards.forEach(
         (card,index)=>{
 
-            card.style.opacity = "0";
+            card.style.opacity =
+            "0";
 
             card.style.transform =
-            "translateY(40px)";
+            "translateY(60px)";
 
             setTimeout(()=>{
 
                 card.style.transition =
-                ".6s ease";
+                ".8s ease";
 
                 card.style.opacity =
                 "1";
 
                 card.style.transform =
-                "translateY(0px)";
+                "translateY(0)";
 
             },
 
-            index * 100);
+            index * 120);
 
         }
     );
+
 }
 
 function setupSmoothScroll(){
 
     document
+
     .querySelectorAll(
         'a[href^="#"]'
     )
+
     .forEach(link=>{
 
         link.addEventListener(
-            "click",
-            function(e){
 
-                const target =
-                document.querySelector(
-                    this.getAttribute(
-                        "href"
-                    )
+            "click",
+            e=>{
+
+                const href =
+
+                link.getAttribute(
+                    "href"
                 );
 
-                if(!target) return;
+                if(
+                    href === "#"
+                ) return;
+
+                const target =
+
+                document.querySelector(
+                    href
+                );
+
+                if(!target)
+                    return;
 
                 e.preventDefault();
 
                 target.scrollIntoView({
 
-                    behavior:"smooth"
+                    behavior:
+                    "smooth"
 
                 });
 
             }
+
         );
 
     });
+
 }
 
-function rotateFeatureHighlights(){
+function rotateHeroMessages(){
 
     const messages = [
 
-        "Remember the little things.",
+        "Remember every little thing.",
+        "Keep your favorite moments forever.",
+        "Build your future together.",
+        "Turn memories into stories.",
+        "Love grows through connection.",
         "Plan your next adventure.",
-        "Learn something new about each other.",
-        "Capture moments worth keeping.",
-        "Build your future together."
+        "Learn something new every day.",
+        "Capture what matters most."
 
     ];
 
-    let index = 0;
+    const hero =
 
-    const heroText =
     document.querySelector(
-        ".hero p"
+        ".landing-subtitle"
     );
 
-    if(!heroText) return;
+    if(!hero) return;
+
+    let current = 0;
 
     setInterval(()=>{
 
-        index++;
+        current++;
 
         if(
-            index >= messages.length
+            current >=
+            messages.length
         ){
-            index = 0;
+
+            current = 0;
+
         }
 
-        heroText.setAttribute(
-            "data-highlight",
-            messages[index]
-        );
+        hero.style.opacity = "0";
 
-    },5000);
+        setTimeout(()=>{
+
+            hero.textContent =
+
+            messages[current];
+
+            hero.style.opacity =
+            "1";
+
+        },
+
+        400);
+
+    },
+
+    4500);
 
 }
 
-function setupLoveConnectionBanner(){
+function setupLoveBanner(){
 
     const hero =
+
     document.querySelector(
         ".hero"
     );
@@ -172,6 +253,7 @@ function setupLoveConnectionBanner(){
     if(!hero) return;
 
     const banner =
+
     document.createElement(
         "div"
     );
@@ -181,15 +263,17 @@ function setupLoveConnectionBanner(){
 
     banner.innerHTML = `
 
-        <strong>
-            Our Love Connection
-        </strong>
+        <h3>
 
-        <span>
+            Our Love Connection
+
+        </h3>
+
+        <p>
 
             Connect • Learn • Remember • Grow
 
-        </span>
+        </p>
 
     `;
 
@@ -199,26 +283,115 @@ function setupLoveConnectionBanner(){
 
 }
 
-window.addEventListener(
-    "scroll",
-    ()=>{
+function setupParallax(){
 
-        const scrolled =
-        window.scrollY;
+    const logo =
 
-        const logo =
-        document.querySelector(
-            ".hero-logo"
-        );
+    document.querySelector(
+        ".hero-logo"
+    );
 
-        if(!logo) return;
+    const title =
 
-        logo.style.transform =
-        `translateY(${scrolled * .08}px)`;
+    document.querySelector(
+        ".landing-title"
+    );
 
-    }
-);
+    if(
+        !logo &&
+        !title
+    ) return;
+
+    window.addEventListener(
+        "scroll",
+
+        ()=>{
+
+            const y =
+
+            window.scrollY;
+
+            if(logo){
+
+                logo.style.transform =
+
+                `translateY(${
+                    y * .08
+                }px)
+                scale(${
+                    1 +
+                    y *
+                    .00015
+                })`;
+
+            }
+
+            if(title){
+
+                title.style.transform =
+
+                `translateY(${
+                    y * .04
+                }px)`;
+
+            }
+
+        }
+
+    );
+
+}
+
+function revealOnScroll(){
+
+    const cards =
+
+    document.querySelectorAll(
+        ".card"
+    );
+
+    const observer =
+
+    new IntersectionObserver(
+
+        entries=>{
+
+            entries.forEach(
+                entry=>{
+
+                    if(
+                        entry.isIntersecting
+                    ){
+
+                        entry.target.classList.add(
+                            "visible"
+                        );
+
+                    }
+
+                }
+            );
+
+        },
+
+        {
+            threshold:.15
+        }
+
+    );
+
+    cards.forEach(
+        card=>observer.observe(
+            card
+        )
+    );
+
+}
+
+console.clear();
 
 console.log(
-    "Nadia Loaded"
+
+`💜 Nadia Loaded Successfully 💜`
+
 );
