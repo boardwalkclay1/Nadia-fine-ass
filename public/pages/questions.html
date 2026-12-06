@@ -1,73 +1,395 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
 
 <title>Nadia | Get To Know Me</title>
 
-<link rel="stylesheet" href="/css/app.css">
+<meta name="description"
+content="Questions, answers, favorites, dreams, and discovering each other.">
+
+<link rel="stylesheet"
+href="/css/app.css">
 
 </head>
-<body>
+
+<body class="time-bg">
 
 <div id="mainNav"></div>
 
-<section class="page-header">
+<section class="hero">
 
-<h1>❓ Get To Know Me</h1>
+    <img
+    src="/img/nadia-logo.png"
+    alt="Nadia"
+    class="hero-logo">
 
-<p>
-Learn about each other one question at a time.
-</p>
+    <h1>
 
-</section>
+        Get To Know Me
 
-<section class="split-layout">
+    </h1>
 
-<div class="form-card">
+    <p>
 
-<h2>Ask A Question</h2>
+        Every question tells a story.
 
-<form id="questionForm">
+        Favorite foods.
 
-<input
-type="text"
-id="questionText"
-placeholder="Motorcycle or Sports Car?"
-required>
+        Dream vehicles.
 
-<select id="questionCategory">
+        Bucket list adventures.
 
-<option>Food</option>
-<option>Vehicles</option>
-<option>Travel</option>
-<option>Dreams</option>
-<option>Music</option>
-<option>Movies</option>
+        Life goals.
 
-</select>
+        Memories.
 
-<button type="submit">
-Send Question
-</button>
+        The things that make us who we are.
 
-</form>
-
-</div>
-
-<div class="card">
-
-<h2>Questions Feed</h2>
-
-<div id="questionFeed"></div>
-
-</div>
+    </p>
 
 </section>
 
-<script src="/js/questions.js"></script>
+<section class="dashboard-grid">
+
+    <div class="card">
+
+        <h2>
+
+            Ask A Question
+
+        </h2>
+
+        <br>
+
+        <form id="questionForm">
+
+            <input
+            type="text"
+            id="questionText"
+            placeholder="Motorcycle or Sports Car?"
+            required>
+
+            <select
+            id="questionCategory">
+
+                <option>
+                    Food
+                </option>
+
+                <option>
+                    Vehicles
+                </option>
+
+                <option>
+                    Travel
+                </option>
+
+                <option>
+                    Dreams
+                </option>
+
+                <option>
+                    Music
+                </option>
+
+                <option>
+                    Movies
+                </option>
+
+                <option>
+                    Relationships
+                </option>
+
+                <option>
+                    Goals
+                </option>
+
+                <option>
+                    Adventures
+                </option>
+
+            </select>
+
+            <button
+            type="submit">
+
+                Send Question
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+
+            Question Ideas
+
+        </h2>
+
+        <br>
+
+        <ul>
+
+            <li>
+                Favorite Flower?
+            </li>
+
+            <li>
+                Beach or Mountains?
+            </li>
+
+            <li>
+                Dream Vehicle?
+            </li>
+
+            <li>
+                Favorite Restaurant?
+            </li>
+
+            <li>
+                Ideal Date Night?
+            </li>
+
+            <li>
+                Dream Vacation?
+            </li>
+
+            <li>
+                Favorite Candy?
+            </li>
+
+            <li>
+                Biggest Goal?
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+<section class="form-card">
+
+    <h2>
+
+        Why Questions Matter
+
+    </h2>
+
+    <br>
+
+    <p>
+
+        Great relationships are built
+        through understanding.
+
+        Sometimes a simple question can reveal
+        a favorite memory,
+        a future dream,
+        or something important that
+        might otherwise be forgotten.
+
+    </p>
+
+    <br>
+
+    <p>
+
+        Every answer helps tell the story
+        of who we are and who we are becoming.
+
+    </p>
+
+</section>
+
+<section class="dashboard-grid">
+
+    <div class="card">
+
+        <h2>
+
+            Recent Questions
+
+        </h2>
+
+        <br>
+
+        <div id="questionFeed">
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+
+            Favorite Answers
+
+        </h2>
+
+        <br>
+
+        <div id="favoriteAnswers">
+
+            Save memorable responses here.
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+
+            Things We Learned
+
+        </h2>
+
+        <br>
+
+        <div id="thingsLearned">
+
+            Important discoveries,
+            favorite things,
+            dreams,
+            and shared interests.
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="dashboard-grid">
+
+    <div class="card">
+
+        <h2>
+
+            Food & Favorites
+
+        </h2>
+
+        <p>
+
+            Restaurants.
+
+            Snacks.
+
+            Drinks.
+
+            Desserts.
+
+            Favorite meals.
+
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+
+            Dreams & Goals
+
+        </h2>
+
+        <p>
+
+            Bucket lists.
+
+            Career goals.
+
+            Future plans.
+
+            Life ambitions.
+
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+
+            Adventures
+
+        </h2>
+
+        <p>
+
+            Places to visit.
+
+            Activities to try.
+
+            Experiences to share.
+
+        </p>
+
+    </div>
+
+</section>
+
+<section
+style="
+max-width:1000px;
+margin:40px auto;
+padding:20px;
+">
+
+    <a
+    href="/dashboard.html"
+    class="primary-btn"
+    style="
+    display:block;
+    text-align:center;
+    margin-bottom:15px;
+    ">
+
+        Return To Dashboard
+
+    </a>
+
+    <a
+    href="/gifts.html"
+    class="primary-btn"
+    style="
+    display:block;
+    text-align:center;
+    margin-bottom:15px;
+    ">
+
+        View Little Things
+
+    </a>
+
+    <button
+    onclick="logout()"
+    style="
+    width:100%;
+    background:#8e2d4f;
+    ">
+
+        Logout
+
+    </button>
+
+</section>
+
+<script
+type="module"
+src="/js/questions.js"></script>
 
 </body>
+
 </html>
