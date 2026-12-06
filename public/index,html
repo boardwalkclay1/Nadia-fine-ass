@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Nadia | Our Shared Space</title>
+
+<meta name="description"
+content="A private space for two people to chat, plan, learn, remember and grow together.">
+
+<meta property="og:title" content="Nadia">
+<meta property="og:description"
+content="Our private shared space.">
+<meta property="og:image" content="/img/og-image.jpg">
+<meta property="og:type" content="website">
+
+<link rel="stylesheet" href="/css/app.css">
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo-area">
+
+        <img
+            src="/img/logo.png"
+            alt="Nadia Logo"
+            class="logo"
+        >
+
+        <div>
+
+            <h1>Nadia</h1>
+
+            <p>
+                Our Shared Space
+            </p>
+
+        </div>
+
+    </div>
+
+    <nav>
+
+        <a href="/login.html">Login</a>
+
+        <div class="dropdown">
+
+            <button class="dropbtn">
+                Features
+            </button>
+
+            <div class="dropdown-content">
+
+                <a href="/calendar.html">
+                    Our Time
+                </a>
+
+                <a href="/questions.html">
+                    Get To Know Me
+                </a>
+
+                <a href="/messages.html">
+                    Chat
+                </a>
+
+                <a href="/compatibility.html">
+                    Us
+                </a>
+
+                <a href="/memories.html">
+                    Moments
+                </a>
+
+                <a href="/adventures.html">
+                    Adventures
+                </a>
+
+                <a href="/gifts.html">
+                    Little Things
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h2>
+        A place built for sharing life together.
+    </h2>
+
+    <p>
+
+        Learn about each other.
+
+        Save memories.
+
+        Plan time together.
+
+        Keep track of favorite things.
+
+        Build adventures.
+
+    </p>
+
+    <a class="primary-btn" href="/login.html">
+        Enter Nadia
+    </a>
+
+</section>
+
+<section class="feature-grid">
+
+    <div class="card">
+        <h3>📅 Our Time</h3>
+        <p>
+            Shared calendar and availability.
+        </p>
+        <a href="/calendar.html">Learn More</a>
+    </div>
+
+    <div class="card">
+        <h3>❓ Get To Know Me</h3>
+        <p>
+            Questions and answers.
+        </p>
+        <a href="/questions.html">Learn More</a>
+    </div>
+
+    <div class="card">
+        <h3>💬 Chat</h3>
+        <p>
+            Private messaging.
+        </p>
+        <a href="/messages.html">Learn More</a>
+    </div>
+
+    <div class="card">
+        <h3>❤️ Us</h3>
+        <p>
+            Shared interests and compatibility.
+        </p>
+        <a href="/compatibility.html">Learn More</a>
+    </div>
+
+    <div class="card">
+        <h3>📷 Moments</h3>
+        <p>
+            Save memories and photos.
+        </p>
+        <a href="/memories.html">Learn More</a>
+    </div>
+
+    <div class="card">
+        <h3>🎯 Adventures</h3>
+        <p>
+            Shared bucket list.
+        </p>
+        <a href="/adventures.html">Learn More</a>
+    </div>
+
+</section>
+
+<section class="about">
+
+    <h2>
+
+        What Is Nadia?
+
+    </h2>
+
+    <p>
+
+        Nadia is a shared relationship platform that
+        helps two people stay connected.
+
+        It combines scheduling,
+        messaging,
+        memories,
+        favorites,
+        goals,
+        adventures,
+        and personal discovery into one space.
+
+    </p>
+
+</section>
+
+<footer>
+
+    <p>© Nadia</p>
+
+    <a href="/login.html">
+        Login
+    </a>
+
+</footer>
+
+<script src="/js/index.js"></script>
+
+</body>
+</html>
