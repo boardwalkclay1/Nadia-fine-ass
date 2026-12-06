@@ -1,0 +1,11 @@
+name = "nadia"
+main = "worker.js"
+compatibility_date = "2026-12-05"
+
+[[d1_databases]]
+binding = "db-nadia"
+database_name = "nadia"
+database_id = "599f0c67-abc8-43c0-a9b0-ea06616efc19"
+
+[vars]
+APP_NAME = "Nadia"
