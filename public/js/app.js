@@ -1,5 +1,3 @@
-import { api } from "./api.js";
-
 document.addEventListener(
     "DOMContentLoaded",
     init
@@ -9,58 +7,9 @@ async function init(){
 
     buildNav();
 
-    const page =
-    location.pathname;
+    updateUserDisplay();
 
-    try{
-
-        if(
-            page.includes("dashboard")
-        ){
-            await dashboard();
-        }
-
-        if(
-            page.includes("profile")
-        ){
-            await profile();
-        }
-
-        if(
-            page.includes("compatibility")
-        ){
-            await compatibility();
-        }
-
-        if(
-            page.includes("memories")
-        ){
-            await memories();
-        }
-
-        if(
-            page.includes("gifts")
-        ){
-            await gifts();
-        }
-
-        if(
-            page.includes("adventures")
-        ){
-            await adventures();
-        }
-
-        if(
-            page.includes("settings")
-        ){
-            await settings();
-        }
-
-    }catch(error){
-
-        console.error(error);
-
-    }
+    loadPageData();
 }
 
 function buildNav(){
@@ -73,44 +22,94 @@ function buildNav(){
     if(!nav) return;
 
     nav.innerHTML = `
-        <nav class="navbar">
 
-            <a href="/dashboard.html">
-                Home
-            </a>
+    <nav>
 
-            <a href="/calendar.html">
-                Our Time
-            </a>
+        <a href="/dashboard.html">Home</a>
 
-            <a href="/messages.html">
-                Chat
-            </a>
+        <a href="/calendar.html">
+            Calendar
+        </a>
 
-            <a href="/questions.html">
-                Questions
-            </a>
+        <a href="/messages.html">
+            Messages
+        </a>
 
-            <a href="/compatibility.html">
-                Us
-            </a>
+        <a href="/questions.html">
+            Questions
+        </a>
 
-            <a href="/memories.html">
-                Moments
-            </a>
+        <a href="/profile.html">
+            Profile
+        </a>
 
-            <a href="/adventures.html">
-                Adventures
-            </a>
+        <button onclick="logout()">
+            Logout
+        </button>
 
-            <a href="/gifts.html">
-                Gifts
-            </a>
+    </nav>
 
-            <a href="/profile.html">
-                Profile
-            </a>
-
-        </nav>
     `;
+}
+
+function updateUserDisplay(){
+
+    const user =
+    JSON.parse(
+        localStorage.getItem(
+            "user"
+        )
+    );
+
+    if(!user) return;
+
+    const welcome =
+    document.getElementById(
+        "welcomeName"
+    );
+
+    if(welcome){
+
+        welcome.textContent =
+        `Welcome ${user.display_name}`;
+
+    }
+}
+
+async function loadPageData(){
+
+    const page =
+    location.pathname;
+
+    if(
+        page.includes(
+            "memories"
+        )
+    ){
+        await loadMemories();
+    }
+
+    if(
+        page.includes(
+            "gifts"
+        )
+    ){
+        await loadGifts();
+    }
+
+    if(
+        page.includes(
+            "profile"
+        )
+    ){
+        await loadProfile();
+    }
+
+    if(
+        page.includes(
+            "adventures"
+        )
+    ){
+        await loadBucketList();
+    }
 }
