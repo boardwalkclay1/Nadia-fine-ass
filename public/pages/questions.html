@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Nadia | Get To Know Me</title>
+
+<link rel="stylesheet" href="/css/app.css">
+
+</head>
+<body>
+
+<div id="mainNav"></div>
+
+<section class="page-header">
+
+<h1>❓ Get To Know Me</h1>
+
+<p>
+Learn about each other one question at a time.
+</p>
+
+</section>
+
+<section class="split-layout">
+
+<div class="form-card">
+
+<h2>Ask A Question</h2>
+
+<form id="questionForm">
+
+<input
+type="text"
+id="questionText"
+placeholder="Motorcycle or Sports Car?"
+required>
+
+<select id="questionCategory">
+
+<option>Food</option>
+<option>Vehicles</option>
+<option>Travel</option>
+<option>Dreams</option>
+<option>Music</option>
+<option>Movies</option>
+
+</select>
+
+<button type="submit">
+Send Question
+</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h2>Questions Feed</h2>
+
+<div id="questionFeed"></div>
+
+</div>
+
+</section>
+
+<script src="/js/questions.js"></script>
+
+</body>
+</html>
