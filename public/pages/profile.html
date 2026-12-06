@@ -1,72 +1,330 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1">
 
-<title>Nadia | Profile</title>
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>Nadia | My Profile</title>
+
+<meta name="description"
+content="Personal profile and favorite things.">
 
 <link rel="stylesheet"
 href="/css/app.css">
 
 </head>
-<body>
+
+<body class="romance-bg">
 
 <div id="mainNav"></div>
 
-<section class="page-header">
+<section class="hero">
 
-<h1>👤 Profile</h1>
+    <img
+    id="profileImage"
+    src="/img/nadia-logo.png"
+    alt="Profile"
+    class="hero-logo">
+
+    <h1
+    id="profileName">
+
+        Loading Profile
+
+    </h1>
+
+    <p>
+
+        The little details that make us who we are.
+
+    </p>
 
 </section>
 
-<div class="card profile-card">
+<section class="dashboard-grid">
 
-<img
-id="profileImage"
-src="/img/default-avatar.png">
+    <div class="card">
 
-<h2 id="profileName">
-User
-</h2>
+        <h2>
+            ❤️ About Me
+        </h2>
 
-<p id="profileBio">
-Bio goes here
-</p>
+        <div id="profileBio">
 
-</div>
+            Tell your story.
 
-<div class="dashboard-grid">
+        </div>
 
-<div class="card">
+        <br>
 
-<h3>Favorites</h3>
+        <button
+        id="editProfileBtn">
 
-<div id="favorites"></div>
+            Edit Profile
 
-</div>
+        </button>
 
-<div class="card">
+    </div>
 
-<h3>Preferences</h3>
+    <div class="card">
 
-<div id="preferences"></div>
+        <h2>
+            🌸 Favorite Things
+        </h2>
 
-</div>
+        <div id="favorites">
 
-<div class="card">
+            No favorites added yet.
 
-<h3>Recent Activity</h3>
+        </div>
 
-<div id="activity"></div>
+    </div>
 
-</div>
+    <div class="card">
 
-</div>
+        <h2>
+            🎵 Interests & Hobbies
+        </h2>
 
-<script src="/js/profile.js"></script>
+        <div id="preferences">
+
+            No interests added yet.
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="dashboard-grid">
+
+    <div class="card">
+
+        <h2>
+            🌎 Dreams & Goals
+        </h2>
+
+        <p>
+
+            Places to visit.
+
+            Goals to achieve.
+
+            Adventures to experience.
+
+        </p>
+
+        <div id="dreams">
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+            🎁 Things I Love
+        </h2>
+
+        <p>
+
+            Favorite foods,
+            restaurants,
+            flowers,
+            gifts,
+            movies,
+            music,
+            and meaningful things.
+
+        </p>
+
+        <div id="thingsILove">
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+            📖 Recent Activity
+        </h2>
+
+        <div id="activity">
+
+            No recent activity.
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="dashboard-grid">
+
+    <div class="card">
+
+        <h2>
+            🍕 Favorites Snapshot
+        </h2>
+
+        <ul>
+
+            <li>
+                Favorite Food
+            </li>
+
+            <li>
+                Favorite Restaurant
+            </li>
+
+            <li>
+                Favorite Candy
+            </li>
+
+            <li>
+                Favorite Flower
+            </li>
+
+            <li>
+                Favorite Music
+            </li>
+
+            <li>
+                Favorite Adventure
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+            🚗 Dream Things
+        </h2>
+
+        <ul>
+
+            <li>
+                Dream Vehicle
+            </li>
+
+            <li>
+                Dream Vacation
+            </li>
+
+            <li>
+                Dream Home
+            </li>
+
+            <li>
+                Dream Career
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+            💜 Connection Notes
+        </h2>
+
+        <p>
+
+            Important details,
+            memories,
+            favorite moments,
+            and things worth remembering.
+
+        </p>
+
+    </div>
+
+</section>
+
+<section class="form-card">
+
+    <h2>
+
+        My Story
+
+    </h2>
+
+    <br>
+
+    <p>
+
+        Every profile tells a story.
+
+        This page is designed to keep
+        favorite things,
+        goals,
+        interests,
+        memories,
+        and all the small details that help
+        us understand each other better.
+
+    </p>
+
+</section>
+
+<section
+style="
+max-width:1000px;
+margin:40px auto;
+padding:20px;
+">
+
+    <a
+    href="/dashboard.html"
+    class="primary-btn"
+    style="
+    display:block;
+    text-align:center;
+    margin-bottom:15px;
+    ">
+
+        Return To Dashboard
+
+    </a>
+
+    <a
+    href="/gifts.html"
+    class="primary-btn"
+    style="
+    display:block;
+    text-align:center;
+    margin-bottom:15px;
+    ">
+
+        View Little Things
+
+    </a>
+
+    <button
+    onclick="logout()"
+    style="
+    width:100%;
+    background:#8e2d4f;
+    ">
+
+        Logout
+
+    </button>
+
+</section>
+
+<script
+type="module"
+src="/js/app.js"></script>
 
 </body>
+
 </html>
