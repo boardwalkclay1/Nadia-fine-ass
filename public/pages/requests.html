@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Nadia | Time Together</title>
+
+<link rel="stylesheet" href="/css/app.css">
+
+</head>
+<body>
+
+<div id="mainNav"></div>
+
+<section class="page-header">
+
+    <h1>
+        ⏰ Time Together
+    </h1>
+
+    <p>
+        Request activities, dates and plans.
+    </p>
+
+</section>
+
+<form
+    id="requestForm"
+    class="form-card"
+>
+
+    <input
+        type="text"
+        id="requestTitle"
+        placeholder="Dinner"
+    >
+
+    <textarea
+        id="requestMessage"
+        placeholder="Want to grab dinner?"
+    ></textarea>
+
+    <input
+        type="datetime-local"
+        id="requestStart"
+    >
+
+    <input
+        type="datetime-local"
+        id="requestEnd"
+    >
+
+    <button type="submit">
+
+        Send Request
+
+    </button>
+
+</form>
+
+<section id="requestFeed">
+
+</section>
+
+<script src="/js/requests.js"></script>
+
+</body>
+</html>
