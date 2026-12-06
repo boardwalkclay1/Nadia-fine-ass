@@ -1,172 +1,116 @@
-const currentPage =
-window.location.pathname;
+import { api } from "./api.js";
 
 document.addEventListener(
-"DOMContentLoaded",
-initialize
+    "DOMContentLoaded",
+    init
 );
 
-async function initialize(){
+async function init(){
 
-    await loadUser();
+    buildNav();
 
-    if(
-        currentPage.includes(
-            "dashboard"
-        )
-    ){
-        loadDashboard();
-    }
+    const page =
+    location.pathname;
 
-    if(
-        currentPage.includes(
-            "compatibility"
-        )
-    ){
-        loadCompatibility();
-    }
+    try{
 
-    if(
-        currentPage.includes(
-            "memories"
-        )
-    ){
-        loadMemories();
-    }
+        if(
+            page.includes("dashboard")
+        ){
+            await dashboard();
+        }
 
-    if(
-        currentPage.includes(
-            "adventures"
-        )
-    ){
-        loadAdventures();
-    }
+        if(
+            page.includes("profile")
+        ){
+            await profile();
+        }
 
-    if(
-        currentPage.includes(
-            "gifts"
-        )
-    ){
-        loadGifts();
-    }
+        if(
+            page.includes("compatibility")
+        ){
+            await compatibility();
+        }
 
-    if(
-        currentPage.includes(
-            "profile"
-        )
-    ){
-        loadProfile();
-    }
+        if(
+            page.includes("memories")
+        ){
+            await memories();
+        }
 
-    if(
-        currentPage.includes(
-            "settings"
-        )
-    ){
-        loadSettings();
+        if(
+            page.includes("gifts")
+        ){
+            await gifts();
+        }
+
+        if(
+            page.includes("adventures")
+        ){
+            await adventures();
+        }
+
+        if(
+            page.includes("settings")
+        ){
+            await settings();
+        }
+
+    }catch(error){
+
+        console.error(error);
+
     }
 }
 
-async function loadUser(){
+function buildNav(){
 
-    const response =
-    await fetch(
-        "/api/user/me"
+    const nav =
+    document.getElementById(
+        "mainNav"
     );
 
-    const user =
-    await response.json();
+    if(!nav) return;
 
-    window.user = user;
-}
+    nav.innerHTML = `
+        <nav class="navbar">
 
-async function loadDashboard(){
+            <a href="/dashboard.html">
+                Home
+            </a>
 
-    const response =
-    await fetch(
-        "/api/dashboard"
-    );
+            <a href="/calendar.html">
+                Our Time
+            </a>
 
-    const data =
-    await response.json();
+            <a href="/messages.html">
+                Chat
+            </a>
 
-    console.log(data);
-}
+            <a href="/questions.html">
+                Questions
+            </a>
 
-async function loadCompatibility(){
+            <a href="/compatibility.html">
+                Us
+            </a>
 
-    const response =
-    await fetch(
-        "/api/compatibility"
-    );
+            <a href="/memories.html">
+                Moments
+            </a>
 
-    const data =
-    await response.json();
+            <a href="/adventures.html">
+                Adventures
+            </a>
 
-    console.log(data);
-}
+            <a href="/gifts.html">
+                Gifts
+            </a>
 
-async function loadMemories(){
+            <a href="/profile.html">
+                Profile
+            </a>
 
-    const response =
-    await fetch(
-        "/api/memories"
-    );
-
-    const data =
-    await response.json();
-
-    console.log(data);
-}
-
-async function loadAdventures(){
-
-    const response =
-    await fetch(
-        "/api/adventures"
-    );
-
-    const data =
-    await response.json();
-
-    console.log(data);
-}
-
-async function loadGifts(){
-
-    const response =
-    await fetch(
-        "/api/gifts"
-    );
-
-    const data =
-    await response.json();
-
-    console.log(data);
-}
-
-async function loadProfile(){
-
-    const response =
-    await fetch(
-        "/api/profile"
-    );
-
-    const profile =
-    await response.json();
-
-    console.log(profile);
-}
-
-async function loadSettings(){
-
-    const response =
-    await fetch(
-        "/api/settings"
-    );
-
-    const settings =
-    await response.json();
-
-    console.log(settings);
+        </nav>
+    `;
 }
