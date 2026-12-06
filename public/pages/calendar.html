@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Nadia | Our Time</title>
+
+<link rel="stylesheet" href="/css/app.css">
+
+</head>
+<body>
+
+<div id="mainNav"></div>
+
+<section class="page-header">
+
+    <h1>📅 Our Time</h1>
+
+    <p>
+        Shared schedule and availability.
+    </p>
+
+</section>
+
+<section class="calendar-controls">
+
+    <button id="todayBtn">
+        Today
+    </button>
+
+    <button id="weekBtn">
+        Week
+    </button>
+
+    <button id="monthBtn">
+        Month
+    </button>
+
+</section>
+
+<section id="calendarContainer">
+
+</section>
+
+<section class="event-panel">
+
+    <h2>
+        Add Event
+    </h2>
+
+    <form id="eventForm">
+
+        <input
+            type="text"
+            id="eventTitle"
+            placeholder="Event Title"
+        >
+
+        <textarea
+            id="eventDescription"
+            placeholder="Description"
+        ></textarea>
+
+        <input
+            type="datetime-local"
+            id="startTime"
+        >
+
+        <input
+            type="datetime-local"
+            id="endTime"
+        >
+
+        <button type="submit">
+            Save Event
+        </button>
+
+    </form>
+
+</section>
+
+<script src="/js/calendar.js"></script>
+
+</body>
+</html>
