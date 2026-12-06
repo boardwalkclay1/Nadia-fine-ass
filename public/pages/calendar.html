@@ -1,87 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
 
 <title>Nadia | Our Time</title>
 
-<link rel="stylesheet" href="/css/app.css">
+<meta name="description"
+content="Shared calendar, events, schedules, and time together.">
+
+<link rel="stylesheet"
+href="/css/app.css">
+
+<!-- FullCalendar -->
+
+<link
+href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.css"
+rel="stylesheet">
 
 </head>
-<body>
+
+<body class="time-bg">
 
 <div id="mainNav"></div>
 
-<section class="page-header">
+<section class="hero">
 
-    <h1>📅 Our Time</h1>
+    <img
+    src="/img/nadia-logo.png"
+    alt="Nadia"
+    class="hero-logo">
+
+    <h1>
+
+        Our Time
+
+    </h1>
 
     <p>
-        Shared schedule and availability.
+
+        Schedules.
+
+        Date nights.
+
+        Future plans.
+
+        Events.
+
+        Adventures.
+
+        Shared availability.
+
+        Everything that helps us spend more time together.
+
     </p>
 
 </section>
 
-<section class="calendar-controls">
+<section class="dashboard-grid">
 
-    <button id="todayBtn">
-        Today
-    </button>
+    <div class="card">
 
-    <button id="weekBtn">
-        Week
-    </button>
+        <h2>
 
-    <button id="monthBtn">
-        Month
-    </button>
+            📅 Calendar Controls
+
+        </h2>
+
+        <br>
+
+        <button
+        id="todayBtn">
+
+            Today
+
+        </button>
+
+        <br><br>
+
+        <button
+        id="weekBtn">
+
+            Week View
+
+        </button>
+
+        <br><br>
+
+        <button
+        id="monthBtn">
+
+            Month View
+
+        </button>
+
+        <br><br>
+
+        <button
+        id="refreshCalendar">
+
+            Refresh Calendar
+
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+
+            ⏰ Request Time Together
+
+        </h2>
+
+        <br>
+
+        <p>
+
+            Schedule a dinner.
+
+            Plan an adventure.
+
+            Set aside dedicated time together.
+
+        </p>
+
+        <br>
+
+        <button
+        id="createRequestBtn">
+
+            New Time Request
+
+        </button>
+
+    </div>
 
 </section>
 
-<section id="calendarContainer">
-
-</section>
-
-<section class="event-panel">
+<section
+class="form-card">
 
     <h2>
+
         Add Event
+
     </h2>
+
+    <br>
 
     <form id="eventForm">
 
         <input
-            type="text"
-            id="eventTitle"
-            placeholder="Event Title"
-        >
+        type="text"
+        id="eventTitle"
+        placeholder="Dinner Date">
 
         <textarea
-            id="eventDescription"
-            placeholder="Description"
-        ></textarea>
+        id="eventDescription"
+        placeholder="Event Description"></textarea>
 
         <input
-            type="datetime-local"
-            id="startTime"
-        >
+        type="datetime-local"
+        id="startTime">
 
         <input
-            type="datetime-local"
-            id="endTime"
-        >
+        type="datetime-local"
+        id="endTime">
 
-        <button type="submit">
+        <button
+        type="submit">
+
             Save Event
+
         </button>
 
     </form>
 
 </section>
 
-<script src="/js/calendar.js"></script>
+<section
+class="form-card">
+
+    <h2>
+
+        Shared Calendar
+
+    </h2>
+
+    <br>
+
+    <div
+    id="calendarContainer"
+    style="
+    min-height:800px;
+    background:#18131f;
+    border-radius:20px;
+    padding:20px;
+    ">
+
+    </div>
+
+</section>
+
+<section class="dashboard-grid">
+
+    <div class="card">
+
+        <h2>
+
+            Upcoming Plans
+
+        </h2>
+
+        <br>
+
+        <div id="upcomingEvents">
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+
+            Pending Requests
+
+        </h2>
+
+        <br>
+
+        <div id="pendingRequests">
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+
+            Future Adventures
+
+        </h2>
+
+        <br>
+
+        <div id="futurePlans">
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="form-card">
+
+    <h2>
+
+        Why Our Time Matters
+
+    </h2>
+
+    <br>
+
+    <p>
+
+        Time is one of the most valuable gifts
+        we can give each other.
+
+        This calendar helps us plan,
+        communicate,
+        coordinate schedules,
+        and create meaningful experiences together.
+
+    </p>
+
+</section>
+
+<section
+style="
+max-width:1000px;
+margin:40px auto;
+padding:20px;
+">
+
+    <a
+    href="/dashboard.html"
+    class="primary-btn"
+    style="
+    display:block;
+    text-align:center;
+    margin-bottom:15px;
+    ">
+
+        Return To Dashboard
+
+    </a>
+
+    <button
+    onclick="logout()"
+    style="
+    width:100%;
+    background:#8e2d4f;
+    ">
+
+        Logout
+
+    </button>
+
+</section>
+
+<script
+src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.js"></script>
+
+<script
+type="module"
+src="/js/calendar.js"></script>
 
 </body>
+
 </html>
