@@ -1,19 +1,28 @@
-document
-.getElementById("loginForm")
-?.addEventListener(
-"submit",
-login
-);
+const loginForm =
+document.getElementById("loginForm");
+
+if(loginForm){
+
+    loginForm.addEventListener(
+        "submit",
+        login
+    );
+
+}
 
 async function login(e){
 
     e.preventDefault();
 
     const username =
-    document.getElementById("username").value;
+    document.getElementById(
+        "username"
+    ).value;
 
     const password =
-    document.getElementById("password").value;
+    document.getElementById(
+        "password"
+    ).value;
 
     const response =
     await fetch(
@@ -36,7 +45,7 @@ async function login(e){
     const data =
     await response.json();
 
-    if(data.token){
+    if(data.success){
 
         localStorage.setItem(
             "token",
@@ -62,6 +71,3 @@ function logout(){
     location.href =
     "/login.html";
 }
-
-window.logout =
-logout;
