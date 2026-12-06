@@ -1,63 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
 
 <title>Nadia | Login</title>
 
-<link rel="stylesheet" href="/css/app.css">
+<meta name="description"
+content="Login to Nadia - Our Love Connection">
+
+<meta name="theme-color"
+content="#d96df7">
+
+<link rel="manifest"
+href="/manifest.json">
+
+<link rel="icon"
+href="/img/nadia-logo.png">
+
+<link rel="apple-touch-icon"
+href="/img/nadia-logo.png">
+
+<meta property="og:title"
+content="Nadia | Login">
+
+<meta property="og:description"
+content="Our Love Connection">
+
+<meta property="og:image"
+content="/img/nadia-logo.png">
+
+<link rel="stylesheet"
+href="/css/app.css">
 
 </head>
-<body>
+
+<body class="romance-bg">
 
 <div class="auth-page">
 
     <div class="auth-card">
 
-        <img src="/img/logo.png" class="auth-logo">
+        <img
+        src="/img/nadia-logo.png"
+        alt="Nadia"
+        class="hero-logo">
 
-        <h1>Nadia</h1>
+        <h1>
+            Nadia
+        </h1>
 
-        <p>
-            Welcome back to your shared space.
+        <p
+        style="
+        color:var(--muted);
+        margin-bottom:30px;
+        ">
+
+            Welcome back to our love connection.
+
         </p>
 
-        <form id="loginForm">
+        <form
+        id="loginForm">
 
             <input
-                type="text"
-                id="username"
-                placeholder="Username"
-                required
-             >
+            type="text"
+            id="username"
+            placeholder="Username"
+            autocomplete="username"
+            required>
 
             <input
-                type="password"
-                id="password"
-                placeholder="Password"
-                required
-             >
+            type="password"
+            id="password"
+            placeholder="Password"
+            autocomplete="current-password"
+            required>
 
-            <button type="submit">
-                Login
+            <button
+            type="submit">
+
+                Enter Nadia
+
             </button>
 
         </form>
 
-        <p>
-            Don't have an account?
-            <a href="/register.html">
-                Register
-            </a>
-        </p>
+        <div
+        style="
+        margin-top:30px;
+        color:var(--muted);
+        ">
+
+            <p>
+
+                Connect.
+
+                Learn.
+
+                Remember.
+
+                Grow.
+
+            </p>
+
+        </div>
 
     </div>
 
 </div>
 
-<script src="/js/auth.js"></script>
+<script
+type="module"
+src="/js/auth.js"></script>
 
 </body>
+
 </html>
