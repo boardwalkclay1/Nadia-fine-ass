@@ -124,6 +124,78 @@ img{
 
 }
 
+.floating-hearts{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:2;
+
+}
+
+.floating-hearts span{
+
+    position:absolute;
+
+    bottom:-150px;
+
+    color:#ff98d2;
+
+    font-size:24px;
+
+    opacity:.18;
+
+    text-shadow:
+
+    0 0 15px
+    rgba(255,152,210,.85);
+
+    animation:
+    floatingHeart linear infinite;
+
+}
+
+@keyframes floatingHeart{
+
+    0%{
+
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity:0;
+
+    }
+
+    10%{
+
+        opacity:.25;
+
+    }
+
+    50%{
+
+        opacity:.15;
+
+    }
+
+    100%{
+
+        transform:
+        translateY(-130vh)
+        rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
 #menuButton{
 
     position:fixed;
@@ -134,9 +206,9 @@ img{
     width:90px;
     height:90px;
 
-    background:none;
-
     border:none;
+
+    background:none;
 
     cursor:pointer;
 
@@ -148,7 +220,8 @@ img{
 
 #menuButton:hover{
 
-    transform:scale(1.05);
+    transform:
+    scale(1.05);
 
 }
 
@@ -265,8 +338,6 @@ img{
 
     text-transform:uppercase;
 
-    font-size:.9rem;
-
 }
 
 .sidebar-links{
@@ -293,20 +364,15 @@ img{
 
     transition:.3s;
 
-    font-size:1.15rem;
-
 }
 
 .sidebar-links a:hover{
 
-    transform:
-    translateX(6px);
-
     border-color:
     var(--primary);
 
-    background:
-    rgba(255,255,255,.06);
+    transform:
+    translateX(5px);
 
 }
 
@@ -314,7 +380,19 @@ img{
 
     position:relative;
 
-    z-index:1;
+    z-index:10;
+
+}
+
+.hero,
+.dashboard-grid,
+.form-card,
+.page-header,
+footer{
+
+    position:relative;
+
+    z-index:10;
 
 }
 
@@ -347,15 +425,24 @@ img{
 @keyframes floatLogo{
 
     0%{
-        transform:translateY(0);
+
+        transform:
+        translateY(0);
+
     }
 
     50%{
-        transform:translateY(-10px);
+
+        transform:
+        translateY(-12px);
+
     }
 
     100%{
-        transform:translateY(0);
+
+        transform:
+        translateY(0);
+
     }
 
 }
@@ -370,7 +457,7 @@ img{
 
     font-weight:400;
 
-    margin-bottom:5px;
+    margin-bottom:10px;
 
     text-shadow:
     0 0 40px
@@ -388,7 +475,7 @@ img{
 
     line-height:1.9;
 
-    font-size:1.35rem;
+    font-size:1.3rem;
 
 }
 
@@ -440,10 +527,10 @@ img{
 
     padding:30px;
 
-    transition:.3s;
-
     box-shadow:
     var(--shadow);
+
+    transition:.35s;
 
 }
 
@@ -455,14 +542,19 @@ img{
     border-color:
     var(--primary);
 
+    box-shadow:
+
+    0 20px 50px
+    rgba(223,124,255,.25);
+
 }
 
 .card h2,
 .card h3{
 
-    font-size:2rem;
-
     margin-bottom:15px;
+
+    font-size:2rem;
 
 }
 
@@ -484,6 +576,8 @@ img{
 
     padding:35px;
 
+    border-radius:28px;
+
     background:
 
     linear-gradient(
@@ -495,10 +589,42 @@ img{
     border:
     1px solid var(--border);
 
-    border-radius:28px;
-
     box-shadow:
     var(--shadow);
+
+}
+
+details{
+
+    padding:18px;
+
+    border:
+    1px solid var(--border);
+
+    border-radius:20px;
+
+    background:
+    rgba(255,255,255,.03);
+
+}
+
+details summary{
+
+    cursor:pointer;
+
+    font-size:1.2rem;
+
+    font-weight:700;
+
+}
+
+details p{
+
+    color:var(--muted);
+
+    line-height:1.8;
+
+    margin-top:15px;
 
 }
 
@@ -508,24 +634,20 @@ select{
 
     width:100%;
 
-    background:#0d0914;
-
-    color:white;
-
-    border:
-    1px solid var(--border);
-
-    border-radius:18px;
-
     padding:18px;
 
     margin-bottom:15px;
 
-    font-family:
-    "Cormorant Garamond",
-    serif;
+    border-radius:18px;
 
-    font-size:1.1rem;
+    border:
+    1px solid var(--border);
+
+    background:#0d0914;
+
+    color:white;
+
+    font-size:1rem;
 
 }
 
@@ -545,14 +667,18 @@ button,
 
     display:inline-block;
 
+    border:none;
+
     padding:
     18px 30px;
 
-    border:none;
+    border-radius:18px;
 
     color:white;
 
-    border-radius:18px;
+    cursor:pointer;
+
+    font-weight:700;
 
     background:
 
@@ -562,13 +688,7 @@ button,
     var(--primary-2)
     );
 
-    cursor:pointer;
-
-    font-weight:700;
-
     transition:.3s;
-
-    font-size:1rem;
 
 }
 
@@ -579,7 +699,8 @@ button:hover,
     translateY(-3px);
 
     box-shadow:
-    0 15px 30px
+
+    0 12px 30px
     rgba(223,124,255,.35);
 
 }
@@ -615,98 +736,6 @@ button:hover,
 
 }
 
-#calendarContainer{
-
-    max-width:1400px;
-
-    margin:30px auto;
-
-    padding:25px;
-
-    border-radius:28px;
-
-    background:
-    rgba(22,16,33,.96);
-
-    border:
-    1px solid var(--border);
-
-}
-
-.fc{
-
-    color:white;
-
-}
-
-.fc-button{
-
-    background:
-    linear-gradient(
-        135deg,
-        var(--primary),
-        var(--primary-2)
-    ) !important;
-
-    border:none !important;
-
-}
-
-.fc-daygrid-day{
-
-    background:
-    rgba(20,15,30,.8);
-
-}
-
-.chat-window{
-
-    max-width:1200px;
-
-    margin:30px auto;
-
-    padding:20px;
-
-    border-radius:28px;
-
-    background:
-    rgba(22,16,33,.96);
-
-    border:
-    1px solid var(--border);
-
-    min-height:600px;
-
-}
-
-.message{
-
-    padding:18px;
-
-    margin-bottom:15px;
-
-    border-radius:18px;
-
-    background:var(--surface-2);
-
-}
-
-.profile-card img{
-
-    width:220px;
-    height:220px;
-
-    border-radius:50%;
-
-    object-fit:cover;
-
-    margin:auto;
-
-    border:
-    4px solid var(--primary);
-
-}
-
 footer{
 
     margin-top:80px;
@@ -728,8 +757,6 @@ footer h3{
     cursive;
 
     font-size:3rem;
-
-    font-weight:400;
 
 }
 
