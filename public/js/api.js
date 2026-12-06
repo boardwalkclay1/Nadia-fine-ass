@@ -1,40 +1,43 @@
-const API_URL = "";
+const API_BASE = "";
 
 export async function api(
     endpoint,
     method = "GET",
-    body = null
+    data = null
 ){
 
     const token =
     localStorage.getItem("token");
 
+    const options = {
+        method,
+        headers:{
+            "Content-Type":"application/json",
+            "Authorization":token || ""
+        }
+    };
+
+    if(data){
+        options.body =
+        JSON.stringify(data);
+    }
+
     const response =
     await fetch(
-        API_URL + endpoint,
-        {
-            method,
-
-            headers:{
-                "Content-Type":"application/json",
-                "Authorization":
-                token
-                ? `Bearer ${token}`
-                : ""
-            },
-
-            body:
-            body
-            ? JSON.stringify(body)
-            : undefined
-        }
+        API_BASE + endpoint,
+        options
     );
+
+    const json =
+    await response.json();
 
     if(!response.ok){
         throw new Error(
-            await response.text()
+            json.error ||
+            json.message ||
+            "Request failed"
         );
     }
 
-    return response.json();
+    return json;
 }
