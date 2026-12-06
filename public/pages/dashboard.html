@@ -4,30 +4,71 @@
 <head>
 
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Nadia | Dashboard</title>
 
-<meta name="description"
-content="Nadia Dashboard">
-
-<link rel="stylesheet"
-href="/css/app.css">
+<link rel="stylesheet" href="/css/app.css">
 
 </head>
 
 <body class="romance-bg">
 
-<div id="mainNav"></div>
+<button id="menuButton">
+
+    <img
+    src="/img/nadia-logo.png"
+    alt="Nadia Logo">
+
+</button>
+
+<div id="menuOverlay"></div>
+
+<aside id="sidebar">
+
+    <div class="sidebar-header">
+
+        <img
+        src="/img/nadia-logo.png"
+        alt="Nadia">
+
+        <h2>
+            Nadia
+        </h2>
+
+        <p>
+            Our Love Connection
+        </p>
+
+    </div>
+
+    <div class="sidebar-links">
+
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/calendar.html">Our Time</a>
+        <a href="/messages.html">Our Chat</a>
+        <a href="/questions.html">Get To Know Me</a>
+        <a href="/compatibility.html">Our Connection</a>
+        <a href="/memories.html">Moments</a>
+        <a href="/adventures.html">Adventures</a>
+        <a href="/gifts.html">Little Things</a>
+        <a href="/profile.html">Profile</a>
+        <a href="/features.html">Features</a>
+        <a href="/about.html">About</a>
+        <a href="/settings.html">Settings</a>
+
+    </div>
+
+</aside>
+
+<main class="main-content">
 
 <section class="hero">
 
     <img
     src="/img/nadia-logo.png"
-    alt="Nadia"
-    class="hero-logo">
+    class="hero-logo"
+    alt="Nadia">
 
     <h1 id="welcomeName">
 
@@ -37,26 +78,9 @@ href="/css/app.css">
 
     <p>
 
-        Our Love Connection
-
-    </p>
-
-    <p>
-
-        Everything that matters,
-        all in one place.
-
-        Conversations.
-
-        Plans.
-
-        Memories.
-
-        Adventures.
-
-        Favorite things.
-
-        Future dreams.
+        Everything we love.
+        Everything we dream about.
+        Everything worth remembering.
 
     </p>
 
@@ -64,333 +88,98 @@ href="/css/app.css">
 
 <section class="dashboard-grid">
 
-    <div class="card">
+    <a class="card" href="/calendar.html">
 
-        <h2>
-            📅 Our Time
-        </h2>
+        <h2>📅 Our Time</h2>
 
         <p>
-
-            View schedules,
-            shared plans,
-            event requests,
-            appointments,
-            and future activities.
-
+            Shared calendar,
+            schedules,
+            requests,
+            date nights,
+            and future plans.
         </p>
 
-        <br>
+    </a>
 
-        <a
-        href="/calendar.html"
-        class="primary-btn">
+    <a class="card" href="/messages.html">
 
-            Open Calendar
-
-        </a>
-
-    </div>
-
-    <div class="card">
-
-        <h2>
-            💬 Our Chat
-        </h2>
+        <h2>💬 Our Chat</h2>
 
         <p>
 
-            Stay connected with messages,
-            conversations,
+            Conversations,
             updates,
             reminders,
-            and shared thoughts.
+            and everything in between.
 
         </p>
 
-        <br>
+    </a>
 
-        <a
-        href="/messages.html"
-        class="primary-btn">
+    <a class="card" href="/questions.html">
 
-            Open Chat
-
-        </a>
-
-    </div>
-
-    <div class="card">
-
-        <h2>
-            ❓ Questions
-        </h2>
+        <h2>❓ Get To Know Me</h2>
 
         <p>
 
             Learn favorite things,
-            understand interests,
-            and continue discovering
-            new things about each other.
+            dreams,
+            goals,
+            hobbies,
+            and more.
 
         </p>
 
-        <br>
+    </a>
 
-        <a
-        href="/questions.html"
-        class="primary-btn">
+    <a class="card" href="/compatibility.html">
 
-            Open Questions
-
-        </a>
-
-    </div>
-
-    <div class="card">
-
-        <h2>
-            ❤️ Our Connection
-        </h2>
+        <h2>❤️ Our Connection</h2>
 
         <p>
 
             Shared interests,
-            favorite moments,
-            compatibility,
-            and all the things
-            that make us unique.
-
-        </p>
-
-        <br>
-
-        <a
-        href="/compatibility.html"
-        class="primary-btn">
-
-            View Connection
-
-        </a>
-
-    </div>
-
-    <div class="card">
-
-        <h2>
-            📷 Our Moments
-        </h2>
-
-        <p>
-
-            Save photos,
-            stories,
-            milestones,
-            adventures,
-            and memories worth remembering.
-
-        </p>
-
-        <br>
-
-        <a
-        href="/memories.html"
-        class="primary-btn">
-
-            View Moments
-
-        </a>
-
-    </div>
-
-    <div class="card">
-
-        <h2>
-            🎯 Adventures
-        </h2>
-
-        <p>
-
-            Create bucket lists,
-            future trips,
-            dream destinations,
-            and shared experiences.
-
-        </p>
-
-        <br>
-
-        <a
-        href="/adventures.html"
-        class="primary-btn">
-
-            View Adventures
-
-        </a>
-
-    </div>
-
-    <div class="card">
-
-        <h2>
-            🎁 Little Things
-        </h2>
-
-        <p>
-
-            Keep favorite foods,
-            flowers,
-            gift ideas,
-            hobbies,
-            restaurants,
+            favorite memories,
             and meaningful details.
 
         </p>
 
-        <br>
+    </a>
 
-        <a
-        href="/gifts.html"
-        class="primary-btn">
+    <a class="card" href="/memories.html">
 
-            View Little Things
-
-        </a>
-
-    </div>
-
-    <div class="card">
-
-        <h2>
-            👤 Profile
-        </h2>
+        <h2>📷 Moments</h2>
 
         <p>
 
-            Personal details,
-            interests,
-            activity,
-            preferences,
-            and profile information.
+            Photos,
+            milestones,
+            memories,
+            and stories.
 
         </p>
 
-        <br>
+    </a>
 
-        <a
-        href="/profile.html"
-        class="primary-btn">
+    <a class="card" href="/adventures.html">
 
-            Open Profile
-
-        </a>
-
-    </div>
-
-    <div class="card">
-
-        <h2>
-            ⚙️ Settings
-        </h2>
+        <h2>🎯 Adventures</h2>
 
         <p>
 
-            Manage notifications,
-            preferences,
-            personalization,
-            and application settings.
+            Upcoming adventures
+            and bucket-list experiences.
 
         </p>
 
-        <br>
-
-        <a
-        href="/settings.html"
-        class="primary-btn">
-
-            Open Settings
-
-        </a>
-
-    </div>
-
-</section>
-
-<section class="form-card">
-
-    <h2>
-
-        Today's Focus
-
-    </h2>
-
-    <br>
-
-    <p>
-
-        Take a moment to send a message.
-
-        Ask a question.
-
-        Plan an adventure.
-
-        Save a memory.
-
-        Or simply enjoy the journey together.
-
-    </p>
-
-</section>
-
-<section
-style="
-max-width:1000px;
-margin:40px auto;
-padding:20px;
-">
-
-    <a
-    href="/features.html"
-    class="primary-btn"
-    style="
-    display:block;
-    text-align:center;
-    margin-bottom:15px;
-    ">
-
-        Explore Features
-
     </a>
 
-    <a
-    href="/about.html"
-    class="primary-btn"
-    style="
-    display:block;
-    text-align:center;
-    margin-bottom:15px;
-    ">
-
-        About Nadia
-
-    </a>
-
-    <button
-    onclick="logout()"
-    style="
-    width:100%;
-    background:#8e2d4f;
-    ">
-
-        Logout
-
-    </button>
-
 </section>
 
-<script
-type="module"
-src="/js/app.js"></script>
+</main>
+
+<script type="module" src="/js/app.js"></script>
 
 </body>
 
