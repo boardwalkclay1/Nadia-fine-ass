@@ -5,51 +5,69 @@ document.addEventListener(
 
 async function init(){
 
-    buildNav();
+    setupSidebar();
 
     updateUserDisplay();
 
-    loadPageData();
+    await loadPageData();
+
 }
 
-function buildNav(){
+function setupSidebar(){
 
-    const nav =
+    const menuButton =
     document.getElementById(
-        "mainNav"
+        "menuButton"
     );
 
-    if(!nav) return;
+    const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
 
-    nav.innerHTML = `
+    const overlay =
+    document.getElementById(
+        "menuOverlay"
+    );
 
-    <nav>
+    if(
+        !menuButton ||
+        !sidebar ||
+        !overlay
+    ){
+        return;
+    }
 
-        <a href="/dashboard.html">Home</a>
+    menuButton.addEventListener(
+        "click",
+        ()=>{
 
-        <a href="/calendar.html">
-            Calendar
-        </a>
+            sidebar.classList.toggle(
+                "open"
+            );
 
-        <a href="/messages.html">
-            Messages
-        </a>
+            overlay.classList.toggle(
+                "open"
+            );
 
-        <a href="/questions.html">
-            Questions
-        </a>
+        }
+    );
 
-        <a href="/profile.html">
-            Profile
-        </a>
+    overlay.addEventListener(
+        "click",
+        ()=>{
 
-        <button onclick="logout()">
-            Logout
-        </button>
+            sidebar.classList.remove(
+                "open"
+            );
 
-    </nav>
+            overlay.classList.remove(
+                "open"
+            );
 
-    `;
+        }
+    );
+
 }
 
 function updateUserDisplay(){
@@ -58,22 +76,39 @@ function updateUserDisplay(){
     JSON.parse(
         localStorage.getItem(
             "user"
-        )
+        ) || "{}"
     );
-
-    if(!user) return;
 
     const welcome =
     document.getElementById(
         "welcomeName"
     );
 
-    if(welcome){
+    if(
+        welcome &&
+        user.display_name
+    ){
 
         welcome.textContent =
         `Welcome ${user.display_name}`;
 
     }
+
+    const profileName =
+    document.getElementById(
+        "profileName"
+    );
+
+    if(
+        profileName &&
+        user.display_name
+    ){
+
+        profileName.textContent =
+        user.display_name;
+
+    }
+
 }
 
 async function loadPageData(){
@@ -112,4 +147,241 @@ async function loadPageData(){
     ){
         await loadBucketList();
     }
+
+    if(
+        page.includes(
+            "compatibility"
+        )
+    ){
+        await loadCompatibility();
+    }
+
+}
+
+async function loadProfile(){
+
+    try{
+
+        const response =
+        await fetch(
+            "/api/profile"
+        );
+
+        const profile =
+        await response.json();
+
+        const name =
+        document.getElementById(
+            "profileName"
+        );
+
+        const bio =
+        document.getElementById(
+            "profileBio"
+        );
+
+        const image =
+        document.getElementById(
+            "profileImage"
+        );
+
+        if(
+            name &&
+            profile.display_name
+        ){
+
+            name.textContent =
+            profile.display_name;
+
+        }
+
+        if(
+            bio &&
+            profile.bio
+        ){
+
+            bio.textContent =
+            profile.bio;
+
+        }
+
+        if(
+            image &&
+            profile.avatar
+        ){
+
+            image.src =
+            profile.avatar;
+
+        }
+
+    }catch(error){
+
+        console.error(error);
+
+    }
+
+}
+
+async function loadMemories(){
+
+    try{
+
+        const response =
+        await fetch(
+            "/api/memories"
+        );
+
+        const memories =
+        await response.json();
+
+        const feed =
+        document.getElementById(
+            "memoryFeed"
+        );
+
+        if(!feed) return;
+
+        feed.innerHTML = "";
+
+        memories.forEach(memory=>{
+
+            feed.innerHTML += `
+
+            <div class="card">
+
+                <h3>
+                    ${memory.title || "Memory"}
+                </h3>
+
+                <p>
+                    ${memory.content || ""}
+                </p>
+
+            </div>
+
+            `;
+
+        });
+
+    }catch(error){
+
+        console.error(error);
+
+    }
+
+}
+
+async function loadGifts(){
+
+    try{
+
+        const response =
+        await fetch(
+            "/api/gifts"
+        );
+
+        const gifts =
+        await response.json();
+
+        const giftList =
+        document.getElementById(
+            "giftList"
+        );
+
+        if(!giftList) return;
+
+        giftList.innerHTML = "";
+
+        gifts.forEach(item=>{
+
+            giftList.innerHTML += `
+
+            <div class="card">
+
+                <h3>
+                    ${item.item_name || item.item}
+                </h3>
+
+                <p>
+                    ${item.notes || ""}
+                </p>
+
+            </div>
+
+            `;
+
+        });
+
+    }catch(error){
+
+        console.error(error);
+
+    }
+
+}
+
+async function loadBucketList(){
+
+    try{
+
+        const response =
+        await fetch(
+            "/api/adventures"
+        );
+
+        const list =
+        await response.json();
+
+        const container =
+        document.getElementById(
+            "bucketList"
+        );
+
+        if(!container) return;
+
+        container.innerHTML = "";
+
+        list.forEach(item=>{
+
+            container.innerHTML += `
+
+            <div class="card">
+
+                ${item.item || ""}
+
+            </div>
+
+            `;
+
+        });
+
+    }catch(error){
+
+        console.error(error);
+
+    }
+
+}
+
+async function loadCompatibility(){
+
+    try{
+
+        const response =
+        await fetch(
+            "/api/compatibility"
+        );
+
+        const data =
+        await response.json();
+
+        console.log(data);
+
+    }catch(error){
+
+        console.error(error);
+
+    }
+
 }
